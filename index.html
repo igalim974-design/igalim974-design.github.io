@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>이가림 연구 포트폴리오</title>
+<meta name="claude:search" content="수문학·도시침수 예측 연구자의 연구 포트폴리오 페이지. 연구, 정책·실무 지원, 이력 세 탭으로 논문, 수상, 보고 실적과 연구과제를 정리했다. 어두운 바탕에 연구 카드, 시간 규모 차트, 보고 목록 필터가 있는 이력서·CV 형식의 웹페이지.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Theme: always dark. Layout: profile header + 3 tabs (연구 / 정책·실무 / 이력), each tab one consistent card format; single column max 1040px */
+:root{
+  --bg:#0a0d10; --surface:#141b21; --ink:#e6edf0; --muted:#95a5ad; --line:#26323a;
+  --accent:#6fb3db; --accent-soft:#16303f; --urban:#6cc4ab; --urban-soft:#143029; --gold:#e0ad5a; --gold-soft:#33291a;
+  --todo:#f0b45a; --todo-bg:#2e2412; color-scheme:dark;
+  --f-body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a0d10; --surface:#141b21; --ink:#e4ecef; --muted:#93a5ae; --line:#26363f;
+  --accent:#6fb3db; --accent-soft:#18303e; --urban:#6cc4ab; --urban-soft:#163029; --gold:#e0ad5a; --gold-soft:#33291a;
+  --todo:#f0b45a; --todo-bg:#2e2412; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a0d10; --surface:#141b21; --ink:#e4ecef; --muted:#93a5ae; --line:#26363f;
+  --accent:#6fb3db; --accent-soft:#18303e; --urban:#6cc4ab; --urban-soft:#163029; --gold:#e0ad5a; --gold-soft:#33291a;
+  --todo:#f0b45a; --todo-bg:#2e2412; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.35;margin:0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* profile */
+.hero{background:var(--surface);border-bottom:1px solid var(--line);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px)}
+.hero h1{font-size:clamp(30px,5vw,42px);font-weight:700;letter-spacing:-.01em}
+.hero h1 small{font-size:.45em;font-weight:500;color:var(--muted);margin-left:10px;letter-spacing:0}
+.role{margin:6px 0 0;color:var(--muted)}
+.lede{margin:16px 0 0;font-size:17px;max-width:40em}
+.lede b{font-weight:600;color:var(--accent)}
+.lede b.u{color:var(--urban)}
+.kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.kw span{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.stat{padding:14px 14px 16px 0;min-width:0}
+.stat + .stat{padding-left:14px;border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--f-mono);font-size:24px;font-weight:500;line-height:1.2}
+.stat b em{font-style:normal;font-family:var(--f-body);font-size:13px;color:var(--muted);margin-left:2px}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:3px}
+.stat[data-g="p"] b{color:var(--gold)}
+.tabs{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.tabs a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;padding:12px 16px 11px;border-bottom:3px solid transparent}
+.tabs a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.todo-toggle{margin-left:auto;align-self:center;font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+
+main{padding-block:36px 72px}
+.panel{display:flex;flex-direction:column;gap:44px}
+.panel[hidden]{display:none}
+.sec-h{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.sec-h h2{font-size:22px;font-weight:700}
+.sec-h p{margin:0;color:var(--muted);max-width:46em}
+
+/* scale chart */
+.scale{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 18px 10px}
+.scale-scroll{overflow-x:auto}
+.scale svg{display:block;min-width:640px;width:100%;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* research cards */
+.group-h{display:flex;align-items:baseline;gap:10px;margin:4px 0 12px}
+.group-h h3{font-size:16px}
+.group-h span{font-size:13px;color:var(--muted)}
+.rc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.rc + .rc{margin-top:14px}
+.rc{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:inset 4px 0 0 var(--accent)}
+.rc.urban{border-color:color-mix(in srgb,var(--urban) 45%,var(--line));box-shadow:inset 4px 0 0 var(--urban)}
+.rc-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.rc h4{font-size:19px;font-weight:700}
+.rc .tag{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.rc .q{margin:0;font-size:15px;color:var(--ink)}
+.rows{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px 16px;font-size:14.5px}
+.rows dt{color:var(--muted);font-size:13px;font-weight:600;padding-top:2px}
+.rows dd{margin:0;min-width:0}
+.rows dd.role{font-weight:600}
+.results{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.results li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline}
+.results .v{font-family:var(--f-mono);font-weight:500;color:var(--accent);white-space:nowrap;font-size:15px}
+.rc.urban .results .v{color:var(--urban)}
+.outs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.outs li{font-size:14px}
+.k{display:inline-block;min-width:3.2em;font-size:12px;font-weight:600;color:var(--muted)}
+.k.paper{color:var(--accent)} .k.award{color:var(--gold)}
+.aw-what{display:block;font-size:12.5px;color:var(--muted);line-height:1.5;text-indent:0}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tally span{font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tally span b{font-family:var(--f-mono);font-weight:500;margin-right:2px}
+.tally .t-paper{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.tally .t-award{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.outs li{position:relative;padding-left:3.9em}
+.outs li .k{position:absolute;left:0;top:2px}
+.first{font-size:11.5px;font-weight:600;color:var(--surface);background:var(--accent);border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:1px}
+.rc.urban .first{background:var(--urban)}
+.todo{display:none}
+body.show-todo .todo{display:inline-block;font-size:12px;color:var(--todo);background:var(--todo-bg);border:1px dashed var(--todo);border-radius:4px;padding:0 7px;margin-left:6px;vertical-align:1px;font-weight:500}
+
+/* policy */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;min-width:0}
+.box h3{font-size:15px;margin-bottom:12px}
+.ladder{display:grid;grid-template-columns:auto minmax(0,1fr) 2em;gap:8px 10px;align-items:center;font-size:14px}
+.ladder .bar{height:10px;background:var(--gold-soft);border-radius:2px;position:relative;overflow:hidden}
+.ladder .bar i{position:absolute;inset:0 auto 0 0;background:var(--gold);border-radius:2px}
+.ladder .n{text-align:right;font-family:var(--f-mono)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.hl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 12px;font-size:14px}
+.hl .d{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+.lv{display:inline-block;font-size:11.5px;font-weight:600;color:var(--gold);background:var(--gold-soft);border-radius:3px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.area{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.area-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.area h3{font-size:16px}
+.area .cnt{font-family:var(--f-mono);font-size:22px;color:var(--accent)}
+.area .cnt em{font-style:normal;font-family:var(--f-body);font-size:13px;color:var(--muted);margin-left:2px}
+.area p{margin:0;font-size:14px;color:var(--muted)}
+.area ul{margin:4px 0 0;padding-left:1.1em;font-size:14px;display:flex;flex-direction:column;gap:3px}
+.area button{align-self:flex-start;margin-top:4px;font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--accent);cursor:pointer}
+.plist-wrap{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.plist-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:inherit;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 11px;color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.plist{list-style:none;margin:0;padding:0;max-height:480px;overflow:auto}
+.plist li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 14px;padding:9px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.plist li:last-child{border-bottom:0}
+.plist .d{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+.plist .to{font-size:12.5px;color:var(--muted)}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.extra .box ul{margin:0;padding-left:1.1em;font-size:14px;display:flex;flex-direction:column;gap:4px}
+
+/* cv */
+.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl .d{font-family:var(--f-mono);font-size:13px;color:var(--muted);padding-top:2px}
+.tl strong{display:block}
+.tl span{font-size:14px;color:var(--muted)}
+.cvcols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+.cvcols h3{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between}
+.cvcols h3 .mono{font-size:13px;color:var(--muted);font-weight:400}
+.pubs{list-style:none;margin:0 0 26px;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:10px}
+.pubs li{font-size:14px;padding-left:2em;position:relative;overflow-wrap:anywhere}
+.pubs li::before{counter-increment:p;content:counter(p);position:absolute;left:0;font-family:var(--f-mono);font-size:12.5px;color:var(--muted);top:1px}
+.pubs .m{display:block;font-size:12.5px;color:var(--muted)}
+.pubs .m a{font-family:var(--f-mono)}
+.simple{list-style:none;margin:0 0 26px;padding:0}
+.simple li{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.simple .d{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);padding-top:2px}
+.simple .s{display:block;font-size:12.5px;color:var(--muted)}
+.ptable{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.ptable th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.ptable td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable td.d{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ptable tr.grp td{font-size:12.5px;font-weight:600;color:var(--gold);padding-top:14px;border-bottom:1px solid var(--line)}
+.ptable td strong{white-space:nowrap}
+.tscroll{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+.memo{background:var(--todo-bg);border:1px dashed var(--todo);border-radius:10px;padding:16px 20px}
+.memo summary{cursor:pointer;font-weight:600;color:var(--todo)}
+.memo ol{margin:10px 0 0;padding-left:1.2em;font-size:14px;display:flex;flex-direction:column;gap:4px}
+footer{font-size:12px;color:var(--muted);padding-bottom:40px}
+
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat:nth-child(4){border-left:0;padding-left:0}
+  .stat:nth-child(n+4){border-top:1px solid var(--line)}
+  .pgrid,.areas,.extra,.cvcols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(n){border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .stat:nth-child(even){border-left:1px solid var(--line);padding-left:14px}
+  .rows{grid-template-columns:minmax(0,1fr);gap:2px}
+  .rows dd{margin-bottom:8px}
+  .rc{padding:18px}
+  .hl li,.plist li,.tl li{grid-template-columns:minmax(0,1fr)}
+  .todo-toggle{margin-left:0;padding:6px 0}
+}
+</style>
+
+</head>
+<body>
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Hydrology · Urban Flood Prediction</div>
+    <h1>이가림<small>Garim Lee</small></h1>
+    <p class="role">국립재난안전연구원 방재연구실 침수예측연구팀 연구원 · 경상국립대학교 토목공학 박사과정</p>
+    <p class="lede" id="lede"></p>
+    <div class="kw"><span>유역 수문모델링</span><span>수문자료동화</span><span>기후변화 영향평가</span><span>분포형 고해상도 모델링</span><span>실시간 도시침수 예측</span><span>강우 빈도분석</span></div>
+    <div class="stats" id="stats"></div>
+    <nav class="tabs" aria-label="포트폴리오 구분">
+      <a href="#research" data-v="research">연구</a>
+      <a href="#policy" data-v="policy">정책·실무 지원</a>
+      <a href="#cv" data-v="cv">이력</a>
+      <label class="todo-toggle"><input type="checkbox" id="todo-toggle"> 보완 필요 표시</label>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- ============ 연구 ============ -->
+<div class="panel" id="p-research">
+  <section>
+    <div class="sec-h"><div class="eyebrow">Scale</div><h2>분 단위 도시침수부터 2100년 기후변화 전망까지</h2>
+      <p>같은 질문을 서로 다른 시간·공간 규모에서 다뤄왔습니다. 관측자료와 모형을 어떻게 연결해야 예측을 믿을 수 있는가입니다.</p></div>
+    <div class="scale">
+      <div class="scale-scroll"><svg id="scale" viewBox="0 0 760 236" role="img" aria-label="연구 주제별 시간 규모"></svg></div>
+      <div class="legend"><span><i style="background:var(--urban)"></i>도시침수 연구 · 국립재난안전연구원 (2025–)</span><span><i style="background:var(--accent)"></i>유역 수문 연구 · 석사과정 (2022–2024)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="group-h"><h3 style="color:var(--urban)">도시침수 연구</h3><span>국립재난안전연구원 · 2025–현재</span></div>
+    <article class="rc urban">
+      <div class="rc-top"><h4>실시간 도시침수 예측</h4><span class="tag">2025–현재</span></div>
+      <p class="q">현장에서 계측한 침수심 자료로 분 단위 도시침수를 예측할 때, 어떤 예측 설계가 가장 쓸 만한가?</p>
+      <dl class="rows">
+        <dt>내 역할</dt><dd class="role">2025 예측모델 설계·고도화, 2026 시범운영 성능평가와 SWMM·워터밸런스 모형 구축·평가 담당. 연구결과를 Scientific Reports 제1저자 논문으로 정리</dd>
+        <dt>방법</dt><dd>침수센서(RainMe) 계측자료, 학습데이터 확장, 예측 알고리즘 비교·최적화, 예측 설계 대안 비교, SWMM, 워터밸런스 모형</dd>
+        <dt>결과</dt><dd><ul class="results">
+          <li><span class="v">SCI(E)</span><span>실시간 도시침수 예측 설계 대안 비교 연구 게재 (Scientific Reports, 2026)</span></li>
+          <li><span class="v">최우수</span><span>참여 과제가 2025년도 연구원 최우수 연구과제로 선정</span></li>
+          <li><span class="v">—</span><span>SWMM·워터밸런스 모형 평가 결과<span class="todo">대상지·지표·수치 보완</span></span></li>
+        </ul></dd>
+        <dt>주요 성과</dt><dd><ul class="outs">
+          <li><span class="k paper">논문</span>Comparison of design alternatives for real-time urban flood prediction using field-measured flood-depth data · <i>Scientific Reports</i> 2026<span class="first">제1저자</span><span class="todo">권·호·DOI</span></li>
+          <li><span class="k">발표</span>침수심 계측자료 기반 분단위 도시침수 예측 설계 비교 · 한국수자원학회 2026</li>
+          <li><span class="k">발표</span>Workshop in Leveraging AI for Disaster Risk Reduction · UNDRR 2026</li>
+          <li><span class="k">보고서</span>센서 기반 침수예측 기술 적용 및 현업화 최종보고서 2.2–2.4절 (2026.12)</li>
+          <li><span class="k award">수상</span>우수 연구과제 최우수 · 국립재난안전연구원 2026<span class="aw-what">2025년도 최우수 연구과제 선정 (참여연구진)</span></li>
+        </ul></dd>
+        <dt>과제</dt><dd>센서 기반 침수예측 기술 고도화 (2025) → 센서 기반 침수예측 기술 적용 및 현업화 (2026)</dd>
+      </dl>
+    </article>
+  </section>
+
+  <section>
+    <div class="group-h"><h3 style="color:var(--accent)">유역 수문 연구</h3><span>국립금오공과대학교 석사과정 · 2022–2024</span></div>
+
+    <article class="rc">
+      <div class="rc-top"><h4>고해상도 분포형 모델링과 중기 유량예측</h4><span class="tag">WRF-Hydro · 금호강 유역</span></div>
+      <p class="q">격자 해상도와 기상 입력자료가 바뀌면 분포형 모형의 유량 예측은 얼마나 달라지는가?</p>
+      <dl class="rows">
+        <dt>내 역할</dt><dd class="role">WRF-Hydro 구축·모의와 결과 분석 참여 (공동연구)</dd>
+        <dt>방법</dt><dd>WRF-Hydro 100·250·500 m 격자, PEST 자동보정, 관측(AWS·ASOS)·수치예보(GDAPS, 288시간)·재분석(GLDAS) 입력 비교</dd>
+        <dt>결과</dt><dd><ul class="results">
+          <li><span class="v">NSE ≥ 0.8</span><span>250 m 해상도에서 하류 지점 정확도가 가장 안정적이고, 사상 간 보정 매개변수 변화도 가장 작음</span></li>
+          <li><span class="v">36–234%</span><span>관측 대비 GDAPS 유역평균 누적강우 과대 산정 범위</span></li>
+          <li><span class="v">3.7 / 8.4 / 70.1 h</span><span>첨두 발생시각 평균 오차 (관측 / GDAPS / GLDAS 입력)</span></li>
+        </ul></dd>
+        <dt>주요 성과</dt><dd><ul class="outs">
+          <li><span class="k paper">논문</span><i>Water</i> 16(4), 2024 · SCIE · 5인 중 제2저자</li>
+          <li><span class="k paper">논문</span>한국수자원학회논문집 57(5), 2024 · KCI · 5인 중 제3저자</li>
+          <li><span class="k award">수상</span>우수논문발표상 · 한국방재학회 2023<span class="aw-what">다중 기상외력자료의 분포형 수문해석 영향 분석: WRF-Hydro의 금호강 유역 적용</span></li>
+          <li><span class="k award">수상</span>우수논문발표상 · 한국수자원학회 2023<span class="aw-what">WRF-Hydro를 이용한 금호강 유역의 물 및 열 순환 해석 및 평가</span></li>
+          <li><span class="k award">수상</span>우수논문발표상 · AOGS 2023<span class="aw-what">Uncertainty Analysis and High-resolution Prediction of Soil Moisture and Streamflow using WRF-Hydro, PEST, and Deep Learning for Digital Twins</span></li>
+        </ul></dd>
+      </dl>
+    </article>
+
+    <article class="rc">
+      <div class="rc-top"><h4>수문자료동화 기반 유량예측</h4><span class="tag">석사학위 주제</span></div>
+      <p class="q">실시간 관측자료를 모형 상태에 반영하면 예측이 얼마나 좋아지고, 그 성능은 모형 구조와 하이퍼-매개변수에 따라 어떻게 달라지는가?</p>
+      <dl class="rows">
+        <dt>내 역할</dt><dd class="role">제1저자 2편: 모형 구축, 자료동화 실험 설계, 결과 분석, 논문 집필</dd>
+        <dt>방법</dt><dd>Ensemble Kalman Filter, Particle Filter, Fixed-lag smoother, 집중형·준분포형 GR4J (airGR / airGRdatassim)</dd>
+        <dt>결과</dt><dd><ul class="results">
+          <li><span class="v">KGE 0.799 → 0.933</span><span>용담댐 유역 일 유량, 파티클 필터 적용 시 (앙상블 칼만 필터 0.826)</span></li>
+          <li><span class="v">+11.0%</span><span>남강댐 유역, 준분포형 모형의 자료동화 성능 향상 (KGE 0.749 → 0.831)</span></li>
+          <li><span class="v">63.9%</span><span>낙동강 하구 조위 예측 정확도 향상 (1시간 선행예측 44.4%)</span></li>
+        </ul></dd>
+        <dt>주요 성과</dt><dd><ul class="outs">
+          <li><span class="k paper">논문</span>한국수자원학회논문집 55(10), 2022 · KCI<span class="first">제1저자</span></li>
+          <li><span class="k paper">논문</span>한국수자원학회논문집 57(9), 2024 · KCI<span class="first">제1저자</span></li>
+          <li><span class="k paper">논문</span><i>Energies</i> 16(1), 2023 · SCIE · 4인 중 제3저자</li>
+          <li><span class="k">학위</span>석사논문: 준분포형과 집중형 GR4J 수문모형을 활용한 순차자료동화 기반 유량 예측 비교 (2024)</li>
+          <li><span class="k award">수상</span>우수논문상 · 국립금오공과대학교 2024<span class="aw-what">석사과정 연구실적</span></li>
+          <li><span class="k award">수상</span>우수논문발표상 · 한국수자원학회 2024<span class="aw-what">집중형과 준분포형 GR4J 수문모형을 활용한 순차자료동화 기반 유량 예측의 특성 비교</span></li>
+          <li><span class="k award">수상</span>우수논문발표상 · AOGS 2023<span class="aw-what">Improvement and Uncertainty Analysis of Streamflow Prediction Using Lumped-hydrologic Modeling and Ensemble-based Data Assimilation</span></li>
+          <li><span class="k award">수상</span>우수논문발표상 · 한국방재학회 2023<span class="aw-what">airGRdatassim을 이용한 앙상블 기반 수문자료동화 기법의 일단위 수문모의 비교</span></li>
+        </ul></dd>
+      </dl>
+    </article>
+
+    <article class="rc">
+      <div class="rc-top"><h4>기후변화 영향평가와 댐 유역 수자원 관리</h4><span class="tag">합천댐 · 섬진강댐 유역</span></div>
+      <p class="q">기후변화 시나리오에서 댐의 물 공급 안정성과 홍수 위험은 어떻게 변하는가?</p>
+      <dl class="rows">
+        <dt>내 역할</dt><dd class="role">시나리오 기반 강우-유출·저수지 운영 연계 모의와 결과 산출·분석 전담 (제2저자 2편)</dd>
+        <dt>방법</dt><dd>SSP2-4.5·SSP5-8.5, 전지구 기후모형 12개, GR4J 강우-유출 모형과 R 기반 저수지 운영 모형(HEC-ResSim 구조) 연계, 이수안전도·홍수위험도 분석, 2100년까지 전망</dd>
+        <dt>결과</dt><dd><ul class="results">
+          <li><span class="v">+73.2% / +74.1%</span><span>SSP5-8.5 먼 미래(2081–2100) 댐 방류 홍수량 증가 (합천 / 섬진강)</span></li>
+          <li><span class="v">&lt;10% → &gt;120%</span><span>합천댐: 강수·유출 증가는 10% 미만이지만 홍수 시 댐 방류량은 120% 이상 증가. 영향이 강우→유출→방류로 갈수록 증폭됨</span></li>
+          <li><span class="v">8,181개</span><span>강수(±50%)·기온(0–8 ℃) 기후 스트레스 시나리오로 유출 민감도 평가 (IHACRES·GR4J)</span></li>
+        </ul></dd>
+        <dt>주요 성과</dt><dd><ul class="outs">
+          <li><span class="k paper">논문</span><i>Journal of Hydrology: Regional Studies</i> 53, 2024 · SCIE · 6인 중 제2저자</li>
+          <li><span class="k paper">논문</span>한국수자원학회논문집 56(11), 2023 · KCI · 5인 중 제2저자</li>
+          <li><span class="k paper">논문</span>대한토목학회논문집 43(1), 2023 · KCI · 6인 중 제5저자</li>
+          <li><span class="k award">수상</span>우수논문발표상 · 한국수자원학회 2023<span class="aw-what">강우유출-저수지 연계 모의를 통한 기후변화의 이수안전도 및 홍수위험도 영향분석: 합천 및 섬진강댐 유역 사례</span></li>
+        </ul></dd>
+      </dl>
+    </article>
+  </section>
+</div>
+
+<!-- ============ 정책·실무 ============ -->
+<div class="panel" id="p-policy" hidden>
+  <section>
+    <div class="sec-h"><div class="eyebrow">Policy reporting</div><h2>본부 보고와 지시사항 대응</h2>
+      <p>강우·침수 분석 결과를 행정안전부 정책 판단과 상황관리 자료로 제공했습니다.</p></div>
+    <div class="pgrid">
+      <div class="box">
+        <h3>보고 단계별 건수</h3>
+        <div class="ladder" id="ladder"></div>
+        <div class="note">근무성적평가표(’25 하반기, ’26 상반기) 기준. ’26 하반기는 평가 후 반영.</div>
+      </div>
+      <div class="box">
+        <h3>대표 보고</h3>
+        <ul class="hl" id="hl"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><div class="eyebrow">Areas</div><h2>업무 영역</h2>
+      <p>정량평가 공통지표에 이름이 오른 <span class="mono" id="p-total"></span>건 (’25.7–’26.10)을 영역별로 묶었습니다.</p></div>
+    <div class="areas" id="areas"></div>
+  </section>
+
+  <section id="plist-sec">
+    <div class="plist-wrap">
+      <div class="plist-head"><span id="plist-label"></span><div class="filters" id="filters"></div></div>
+      <ul class="plist" id="plist"></ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><div class="eyebrow">Operations</div><h2>운영·협업·확산</h2></div>
+    <div class="extra">
+      <div class="box"><h3>시스템·장비 운영</h3><ul>
+        <li>RAINSYS 서버 점검, 방화벽, 사용자 신청·승인</li><li>침수계측장비 설치·점검·유지관리</li><li>한계강우량 검증용 피해지역 CCTV 자료 수집</li></ul></div>
+      <div class="box"><h3>협업·현장</h3><ul>
+        <li>국립문화유산연구원 협업: 공산성 침수관리, 안동 하회마을 계측장비 설치</li><li>호우피해 현장조사: 광주·서산(2025), 거제(2026)</li><li>신규 연구과제 기획 자료조사·기획보고서</li></ul></div>
+      <div class="box"><h3>확산·운영지원</h3><ul>
+        <li>학회 전시부스: 한국기후변화학회 2025, 한국수자원학회 2026</li><li>유튜브 홍보영상, 뉴스레터, 카드뉴스</li><li>연구과제 예산 관리·집행, 위탁용역 관리</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ 이력 ============ -->
+<div class="panel" id="p-cv" hidden>
+  <section>
+    <div class="sec-h"><div class="eyebrow">Path</div><h2>학력·경력</h2></div>
+    <ul class="tl">
+      <li><span class="d">2026.09–</span><div><strong>경상국립대학교 토목공학 박사과정</strong><span>재직 병행 · 자료동화 기반 물리-AI 결합 도시침수 예측 연구 계획</span></div></li>
+      <li><span class="d">2025.06–</span><div><strong>국립재난안전연구원 방재연구실 침수예측연구팀 · 연구원</strong><span>센서 기반 도시침수 예측모델 개발, 한계강우량 개선 지원, RAINSYS 운영, 본부 정책 지원</span></div></li>
+      <li><span class="d">2025.01–03</span><div><strong>(주)건화</strong><span>설계사 실무<span class="todo">담당 업무 보완</span></span></div></li>
+      <li><span class="d">2024.07–12</span><div><strong>국립환경과학원 한강물환경연구소 · 전문연구원</strong><span>한강수계 수질·유량 현장조사, 유량자료 분석</span></div></li>
+      <li><span class="d">2022.03–2024.08</span><div><strong>국립금오공과대학교 토목공학과 석사 (수공학)</strong><span>학위논문: 준분포형과 집중형 GR4J 수문모형을 활용한 순차자료동화 기반 유량 예측 비교</span></div></li>
+      <li><span class="d">2021.06</span><div><strong>토목기사</strong><span>한국산업인력공단</span></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><div class="eyebrow">Projects</div><h2>참여 연구과제</h2></div>
+    <div class="tscroll"><table class="ptable">
+      <thead><tr><th>기간</th><th>과제</th><th>맡은 일</th></tr></thead>
+      <tbody>
+        <tr><td class="d">2026</td><td>센서 기반 침수예측 기술 적용 및 현업화<br><span class="pubs"><span class="m">국립재난안전연구원</span></span></td><td>예측모델 시범운영 성능평가, SWMM·워터밸런스 모형 구축·평가, 최종보고서 2.2–2.4절</td></tr>
+        <tr><td class="d">2025</td><td>센서 기반 침수예측 기술 고도화<br><span class="pubs"><span class="m">국립재난안전연구원 · 2025 최우수 연구과제</span></span></td><td>침수심 예측모델 설계·고도화, CCTV 검증자료 수집, RAINSYS 운영, 예산·위탁용역 관리</td></tr>
+        <tr><td class="d">석사</td><td>도시침수 방지를 위한 자동제어 물막이판 기술 개발<span class="todo">과제명·기관·기간</span></td><td>도시침수 해석 모형과 고해상도 지표면 자료로 침수 방어효과 분석</td></tr>
+        <tr><td class="d">석사</td><td>물리기반·AI 통합 침수 및 물순환 해석 hybrid 모형 개발<span class="todo">과제명·기관·기간</span></td><td>도시침수·물리과정 해석 고도화, AI 학습데이터 생산 프레임워크 구축</td></tr>
+        <tr><td class="d">석사</td><td>유역 수문모델링·기후변화 관련 과제<span class="todo">과제 목록</span></td><td>저수지 운영 연계 기후변화 모의, WRF-Hydro, 자료동화</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><div class="eyebrow">Awards</div><h2>수상</h2><p>연구원 포상 3건, 학술 수상 8건</p></div>
+    <div class="tscroll"><table class="ptable">
+      <thead><tr><th>시기</th><th>상</th><th>수여</th><th>수상 내용</th></tr></thead>
+      <tbody id="awards"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="cvcols">
+      <div>
+        <h3>논문 <span class="mono">SCI(E) 4 · KCI 5</span></h3>
+        <ol class="pubs" id="pubs"></ol>
+        <h3>발표·강연</h3>
+        <ul class="simple" id="talks"></ul>
+      </div>
+      <div>
+        <h3>등록·자격</h3>
+        <ul class="simple">
+          <li><span class="d">2025.12</span><span>멀티 지점 동시 확률 강우 분석 프로그램<span class="s">저작권 C-2025-059795 · 기관 명의</span><span class="todo">개발 기여 확인</span></span></li>
+          <li><span class="d">2025.12</span><span>기상관측 강우이벤트 데이터베이스 관리 프로그램<span class="s">저작권 C-2025-060152 · 기관 명의</span><span class="todo">개발 기여 확인</span></span></li>
+          <li><span class="d">2021.06</span><span>토목기사<span class="s">한국산업인력공단</span></span></li>
+        </ul>
+        <h3>도구</h3>
+        <p style="margin:0;font-size:14px">Python · R · Linux · 딥러닝 · SWMM · WRF-Hydro · airGR · PEST · ArcGIS Pro · QGIS</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <details class="memo">
+      <summary>작성 메모 · 보완할 정보 5건</summary>
+      <ol>
+        <li>석사 때 참여한 연구과제 (과제명 / 발주기관 / 기간 / 맡은 일 / 관련 논문)</li>
+        <li>2026 SWMM·워터밸런스 모형 평가의 대상지, 지표, 결과 수치</li>
+        <li>Scientific Reports 논문 권·호·DOI와 핵심 결과 수치</li>
+        <li>(주)건화 담당 업무</li>
+        <li>등록 프로그램 2건의 개발 기여 여부</li>
+      </ol>
+    </details>
+  </section>
+</div>
+
+</main>
+<footer class="wrap">정리 기준 2026.11.20 · 근거: 근무성적평가표, 정량평가 공통지표, 연구실적 목록, 논문 원문, 상장·등록증</footer>
+
+<script>
+const POLICY = [{"t": "25년 방재성능목표개선 관련 표준편차가 고려된 할증구간 및 사회경제적 할증율 연구결과제공", "d": "2025-07-02", "to": "재난영향분석과", "k": "반영", "th": "standard", "lv": ""}, {"t": "7월 13~14일(08시 기준) 강우 모니터링 운영 결과", "d": "2025-07-14", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "7월 14일~15일(08시 기준) 강우 모니터링 운영 결과", "d": "2025-07-15", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "도시침수 연구 및 RAINSYS 설명자료 보고(국가위기관리센터)", "d": "2025-07-16", "to": "차관", "k": "반영", "th": "rainsys", "lv": "차관 보고"}, {"t": "7월 16일~17일(08시 기준) 강우 모니터링 운영 결과", "d": "2025-07-17", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "7월 17일~18일(08시 기준) 강우 모니터링 운영 결과", "d": "2025-07-18", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "산청군 산사태 발생지역 강우분석 자료 보고", "d": "2025-07-20", "to": "차관", "k": "반영", "th": "rain", "lv": "차관 보고"}, {"t": "7월 18일~21일(08시 기준) 강우 모니터링 운영 결과", "d": "2025-07-21", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "7월 주요 강우 모니터링 운영 결과", "d": "2025-07-21", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "확률강우량 산정 방법", "d": "2025-07-21", "to": "자연재난대응국", "k": "지원", "th": "rain", "lv": ""}, {"t": "8월 3~4일(08시 기준) 강우 모니터링 운영 결과", "d": "2025-08-04", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "함평군 강우빈도 추가 분석 결과", "d": "2025-08-08", "to": "자연재난대응국", "k": "지원", "th": "rain", "lv": ""}, {"t": "8월 13일(17시50분 기준) 강우 모니터링 운영 결과", "d": "2025-08-13", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "8월 13일~14일(08시 기준) 강우 모니터링 운영 결과", "d": "2025-08-14", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "문경관광공사 시설 및 재난안전 관리를 위한 도시침수 모니터링 시스템 서비스 지원", "d": "2025-08-16", "to": "문경관광공사 혁신안전팀", "k": "지원", "th": "rainsys", "lv": ""}, {"t": "강우빈도 산정시 기관, 전문가별 결과값의 차이가 발생하는 이유 보고", "d": "2025-08-18", "to": "차관", "k": "지원", "th": "rain", "lv": "차관 보고"}, {"t": "세종특별자치시 여름철 자연재난 풍수해 업무 추진 활용을 위한 도시침수 모니터링 시스템 서비스 지원", "d": "2025-08-20", "to": "세종특별자치시 자연재난과", "k": "지원", "th": "rainsys", "lv": ""}, {"t": "7~8월 주요 강우 모니터링 운영 결과", "d": "2025-08-22", "to": "자연재난실 자연재난대응과", "k": "지원", "th": "monitor", "lv": ""}, {"t": "9월 6~8일(08시 기준) 강우 모니터링 운영 결과", "d": "2025-09-08", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "9월 13~15일(08시 기준) 강우 모니터링 운영 결과", "d": "2025-09-15", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "국립문화유산연구원 재난 예방 및 대응 방안 모색을 위한 도시침수 모니터링 시스템 서비스 지원", "d": "2025-09-18", "to": "국립문화유산연구원 안전방재연구실", "k": "지원", "th": "rainsys", "lv": ""}, {"t": "최신강우를 적용한 확률강우량 변화 검토 결과 제공", "d": "2025-10-21", "to": "자연재난실", "k": "지원", "th": "rain", "lv": ""}, {"t": "한국가스안전공사 시설 및 재난안전 관리를 위한 도시침수 모니터링 시스템 서비스 지원", "d": "2025-10-30", "to": "한국가스안전공사 재난안전처", "k": "지원", "th": "rainsys", "lv": ""}, {"t": "2025년 방재성능목표 강우량 확률빈도 분석 결과 보고", "d": "2025-12-08", "to": "자연재난실", "k": "지원", "th": "standard", "lv": ""}, {"t": "2025년 방재성능목표 강우량 적정성 추가 검토 결과 보고", "d": "2026-01-07", "to": "재난영향분석과", "k": "반영", "th": "standard", "lv": "장관 지시"}, {"t": "기후에너지환경부 도시침수예보TF 기술지원을 위한 도시침수 모니터링 시스템 서비스 지원", "d": "2026-01-09", "to": "한강홍수통제소 예보통제과", "k": "지원", "th": "rainsys", "lv": ""}, {"t": "전국 도시침수 한계강우량 자료 제공", "d": "2026-01-12", "to": "한강홍수통제소 예보통제과", "k": "지원", "th": "threshold", "lv": ""}, {"t": "행정동별 도시침수 한계강우량 자료 제공", "d": "2026-02-04", "to": "자연재난실 재난대응총괄과", "k": "지원", "th": "threshold", "lv": ""}, {"t": "주민대피 판단기준 마련 관계기관 실무회의 참석", "d": "2026-02-10", "to": "행정안전부 재난대응총괄과", "k": "지원", "th": "etc", "lv": ""}, {"t": "기상청 ASOS 강우데이터 및 티센면적비 분석결과 제공", "d": "2026-02-11", "to": "재난복구지원국 재난보험과", "k": "지원", "th": "rain", "lv": ""}, {"t": "상습침수지역 정의를 위한 기준(안) 제출", "d": "2026-03-23", "to": "재난영향분석과", "k": "반영", "th": "chronic", "lv": ""}, {"t": "풍수해 상황관리 모니터링 시스템 현황 및 주요기능 정보 제공", "d": "2026-03-24", "to": "자연재난대응과", "k": "지원", "th": "rainsys", "lv": ""}, {"t": "안전예방정책실 \"재난감시계측장비의 통합적 활용을 위한 제도적 기반 연구\" 완료보고회 참석", "d": "2026-03-30", "to": "행정안전부 안전예방정책연구실", "k": "지원", "th": "etc", "lv": ""}, {"t": "상습침수지역 정의 및 기준 검토 자문회의 참석", "d": "2026-04-03", "to": "행정안전부 재난영향분석과", "k": "지원", "th": "chronic", "lv": ""}, {"t": "본부 상황관리 참고용 침수관련 연구 수행 현황 보고", "d": "2026-04-06", "to": "자연재난실", "k": "반영", "th": "etc", "lv": ""}, {"t": "한국토지주택공사 임대주택 등의 호우 시 모니터링을 위한 도시침수 모니터링 시스템 서비스 지원", "d": "2026-04-13", "to": "한국토지주택공사", "k": "지원", "th": "rainsys", "lv": ""}, {"t": "도시침수 한계강우량 추진현황 보고", "d": "2026-05-06", "to": "자연재난실", "k": "반영", "th": "threshold", "lv": ""}, {"t": "침수계측장비 제원(안) 자료 제공", "d": "2026-05-14", "to": "국가유산청 안전방재연구실", "k": "지원", "th": "rainsys", "lv": ""}, {"t": "국립문화유산연구원 문화재 관리 협업관련 보고", "d": "2026-05-27", "to": "안전예방정책실", "k": "반영", "th": "rainsys", "lv": ""}, {"t": "상습침수지역 분석 결과 군집화 방안 보고", "d": "2026-05-27", "to": "재난영향분석과", "k": "반영", "th": "chronic", "lv": ""}, {"t": "국립재난안전연구원 침수계측장비 운영 현황보고", "d": "2026-06-01", "to": "안전예방정책실", "k": "반영", "th": "rainsys", "lv": ""}, {"t": "우기철 강우 모니터링 분석 제공자료 보고", "d": "2026-06-02", "to": "국립재난안전연구원장 직무대리(연구기획과장)", "k": "지원", "th": "monitor", "lv": ""}, {"t": "공주시 여름철 풍수해 상황관리를 위한 도시침수 모니터링 시스템 서비스 지원", "d": "2026-06-18", "to": "공주시 자치안전국 안전총괄과", "k": "지원", "th": "rainsys", "lv": ""}, {"t": "6월 19일~22일(08시 기준) 강우 모니터링 운영 결과 제공", "d": "2026-06-22", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "AI기반 지능형 자연재난 대응 통합 관제 시스템 구축 자문을 위한 업무 협의 참석", "d": "2026-06-24", "to": "경상북도 재난관리과", "k": "지원", "th": "etc", "lv": ""}, {"t": "2025년 침수피해지역 강우분석 자료 제공", "d": "2026-06-30", "to": "행정안전부 재난영향분석과", "k": "지원", "th": "rain", "lv": ""}, {"t": "상습침수지역 관리를 위한 25년 피해지역 강우분석 보고", "d": "2026-06-30", "to": "자연재난실", "k": "반영", "th": "chronic", "lv": ""}, {"t": "[대통령 업무보고] 방재성능 평가 기준 개정 추진현황 제출", "d": "2026-07-07", "to": "행정안전부 재난영향분석과", "k": "반영", "th": "standard", "lv": "대통령 업무보고"}, {"t": "7월 8일~9일(08시 기준) 강우 모니터링 운영 결과", "d": "2026-07-09", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "7월 8일~9일(16시 기준) 강우 모니터링 운영 결과", "d": "2026-07-09", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "7월 9일~10일(08시 기준) 강우 모니터링 운영 결과", "d": "2026-07-10", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "방재성능 평가 및 표준품셈 신설 추진현황 제출", "d": "2026-07-13", "to": "행정안전부 재난영향분석과", "k": "지원", "th": "standard", "lv": ""}, {"t": "상습침수지역 효율적 관리를 위한 전문가 토론회 참석", "d": "2026-07-14", "to": "행정안전부 재난영향분석과", "k": "지원", "th": "chronic", "lv": ""}, {"t": "7월 17일~20일(08시 기준) 강우 모니터링 운영 결과", "d": "2026-07-20", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "AI 고가치 공공데이터 TOP 100 선정 의견 회신", "d": "2026-07-23", "to": "행정안전부 공공데이터정책과", "k": "반영", "th": "etc", "lv": ""}, {"t": "상습침수지역 데이터 분석 및 시각화 관련 관계기관 회의 참석", "d": "2026-07-30", "to": "행정안전부 재난영향분석과", "k": "지원", "th": "chronic", "lv": ""}, {"t": "도시지역 설정(안) 검토 결과 보고", "d": "2026-07-31", "to": "행정안전부 재난영향분석과", "k": "반영", "th": "chronic", "lv": ""}, {"t": "8월 7일~10일(08시 기준) 강우 모니터링 운영 결과", "d": "2026-08-10", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "AI 고가치 공공데이터 TOP 100 개방 검토 의견 회신", "d": "2026-08-11", "to": "행정안전부 공공데이터정책과", "k": "반영", "th": "etc", "lv": ""}, {"t": "8월 15일~18일(08시 기준) 강우 모니터링 운영 결과", "d": "2026-08-18", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "8월 22일~24일(08시 기준) 강우 모니터링 운영 결과", "d": "2026-08-24", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "8월 29일~31일(08시 기준) 강우 모니터링 운영 결과", "d": "2026-08-31", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "국무회의 관련 기후변화 현황 자료 제공", "d": "2026-09-03", "to": "행정안전부 재난관리정책과", "k": "반영", "th": "rain", "lv": "국무회의"}, {"t": "8월 15일-17일 남부지방 피해 현장조사(거제시 호우피해 자체조사)", "d": "2026-09-28", "to": "국립재난안전연구원", "k": "지원", "th": "etc", "lv": ""}, {"t": "상습침수지역 관리 개선을 위한 TF 2차 회의 참석", "d": "2026-09-30", "to": "행정안전부 재난영향분석과", "k": "지원", "th": "chronic", "lv": ""}, {"t": "울산시 침수예측 플랫폼 구축 관련 사업계획안 자료 제공", "d": "2026-10-22", "to": "울산광역시청 자연재난과", "k": "지원", "th": "etc", "lv": ""}, {"t": "10월 24일~26일(08시 기준) 강우 모니터링 운영 결과", "d": "2026-10-26", "to": "중앙재난안전상황실, 자연재난실", "k": "지원", "th": "monitor", "lv": ""}, {"t": "2026년 상습침수지역 조사 및 빗물받이 정비 TF 종료 회의 참석", "d": "2026-10-28", "to": "행정안전부 재난영향분석과", "k": "지원", "th": "chronic", "lv": ""}];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- profile stats per view ---------- */
+const S = {
+  sci:{v:"4",u:"편",l:"SCI(E) 논문 · 제1저자 1",g:"r"},
+  kci:{v:"5",u:"편",l:"KCI 논문 · 제1저자 2",g:"r"},
+  award:{v:"7",u:"회",l:"우수논문발표상",g:"r"},
+  top:{v:"4",u:"건",l:"장·차관 지시 대응 (대통령 업무보고 별도)",g:"p"},
+  pol:{v:"68",u:"건",l:"정책 반영 16 · 기술 지원 52",g:"p"},
+  prize:{v:"3",u:"건",l:"연구원 포상 (최우수 2 · 장려 1)",g:"p"}
+};
+const VIEWS = {
+  research:{stats:["sci","kci","award","top","pol","prize"],
+    lede:"유역 수문모델링으로 시작해 <b>자료동화·기후변화 영향평가·고해상도 모델링</b>을 연구했고, 지금은 현장 계측자료로 <b class='u'>분 단위 도시침수를 예측</b>합니다. 유역과 도시 두 규모를 모두 다룹니다."},
+  policy:{stats:["top","pol","prize","sci","kci","award"],
+    lede:"강우·침수 분석을 <b>정책 판단에 쓸 수 있는 근거</b>로 만듭니다. 대통령 업무보고와 장·차관 보고 자료, 방재성능목표·상습침수지역 기준 검토, 우기철 상황관리를 지원해왔습니다."},
+  cv:{stats:["sci","kci","award","top","pol","prize"],
+    lede:"수공학 석사, 국립환경과학원과 설계사를 거쳐 2025년부터 국립재난안전연구원에서 도시침수 예측을 연구하고 있습니다. 2026년부터 박사과정을 병행합니다."}
+};
+
+/* ---------- scale chart ---------- */
+(function(){
+  const L=150,R=740,top=30;
+  const lg=m=>Math.log10(m), mn=lg(1), mx=lg(60*24*365*100);
+  const X=m=>L+(lg(m)-mn)/(mx-mn)*(R-L);
+  const ticks=[[1,"1분"],[60,"1시간"],[1440,"1일"],[43200,"1개월"],[525600,"1년"],[5256000,"10년"],[52560000,"100년"]];
+  const rows=[
+    {n:"실시간 도시침수 예측",s:"센서 지점 · 도시 배수구역",a:1,b:360,c:"var(--urban)",t:"분 단위 계측 → 실시간 예측"},
+    {n:"분포형 모델링·중기예측",s:"100–500 m 격자 · 금호강",a:60,b:288*60,c:"var(--accent)",t:"시간 단위 · 최대 288시간 예보"},
+    {n:"수문자료동화",s:"댐 유역 · 하구",a:60,b:1440*365*3,c:"var(--accent)",t:"시간·일 단위 연속 모의"},
+    {n:"기후변화 영향평가",s:"합천·섬진강댐 유역",a:1440,b:60*24*365*80,c:"var(--accent)",t:"일 단위 모의 · 2100년까지"}
+  ];
+  let s="";
+  ticks.forEach(([m,l])=>{const x=X(m); s+=`<line x1="${x}" y1="${top-6}" x2="${x}" y2="${top+4*46}" stroke="var(--line)" stroke-width="1"/><text x="${x}" y="${top-12}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Sans KR,sans-serif">${l}</text>`;});
+  rows.forEach((r,i)=>{
+    const y=top+12+i*46, x1=X(r.a), x2=X(r.b);
+    s+=`<text x="0" y="${y+8}" font-size="13.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans KR,sans-serif">${r.n}</text>`;
+    s+=`<text x="0" y="${y+25}" font-size="11.5" fill="var(--muted)" font-family="IBM Plex Sans KR,sans-serif">${r.s}</text>`;
+    s+=`<rect x="${x1}" y="${y}" width="${x2-x1}" height="12" rx="6" fill="${r.c}"/>`;
+    const tx = x2+8 < 640 ? x2+8 : x1, anchor = x2+8<640?"start":"start", ty = x2+8<640? y+10 : y+28;
+    s+=`<text x="${tx}" y="${ty}" font-size="11.5" fill="var(--muted)" font-family="IBM Plex Sans KR,sans-serif" text-anchor="${anchor}">${r.t}</text>`;
+  });
+  s+=`<text x="${R}" y="${top+4*46+18}" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="IBM Plex Sans KR,sans-serif">시간 규모 (로그 축)</text>`;
+  $("#scale").innerHTML=s;
+})();
+
+/* ---------- policy ---------- */
+const LADDER=[["대통령 업무보고",1],["국무회의 자료",1],["장관 지시",1],["차관 지시",3],["원장 지시",2],["실·국장 지시",7]];
+const lmax=Math.max(...LADDER.map(x=>x[1]));
+$("#ladder").innerHTML=LADDER.map(([k,v])=>`<span>${k}</span><span class="bar"><i style="width:${v/lmax*100}%"></i></span><span class="n">${v}</span>`).join("");
+$("#hl").innerHTML=POLICY.filter(p=>p.lv).sort((a,b)=>b.d.localeCompare(a.d)).map(p=>`<li><span class="d">${p.d.replace(/-/g,".")}</span><span><span class="lv">${p.lv}</span>${esc(p.t)}</span></li>`).join("");
+
+const AREA_OF = p => {
+  if(["standard","chronic","threshold"].includes(p.th)) return "inst";
+  if(p.th==="monitor"||p.th==="rain"||p.t.includes("현장조사")) return "sit";
+  if(p.th==="rainsys") return "sys";
+  return "adv";
+};
+POLICY.forEach(p=>p.area=AREA_OF(p));
+const AREAS={
+  inst:{n:"제도 개선 지원",d:"방재성능목표, 상습침수지역, 도시침수 한계강우량 기준을 검토하고 근거자료를 제공",ex:["2025년 방재성능목표 강우량 적정성 추가 검토 (장관 지시)","상습침수지역 정의 기준(안)과 군집화 방안","전국·행정동별 도시침수 한계강우량 제공"]},
+  sit:{n:"재난 상황관리·강우 분석",d:"호우 시 중앙재난안전상황실 강우 모니터링과 피해지역 강우빈도·확률강우 분석",ex:["우기철 강우 모니터링 운영결과 보고 22회","강우빈도가 기관마다 다른 이유 보고 (차관)","산청 산사태·함평·2025 침수피해지역 강우분석"]},
+  sys:{n:"시스템 서비스·확산",d:"도시침수 모니터링 시스템(RAINSYS)과 계측장비를 외부 기관에 제공",ex:["RAINSYS 서비스 7개 기관 (세종·공주·LH·가스안전공사 등)","국가위기관리센터용 RAINSYS 설명자료 (차관)","국가유산청 침수계측장비 제원(안)"]},
+  adv:{n:"자문·데이터 정책",d:"관계기관 자문회의와 데이터·사업계획 검토 의견 제공",ex:["AI 고가치 공공데이터 TOP 100 선정·개방 의견","울산시 침수예측 플랫폼 사업계획안 자료","경상북도 AI 자연재난 통합관제 자문"]}
+};
+$("#p-total").textContent=POLICY.length;
+$("#areas").innerHTML=Object.entries(AREAS).map(([k,a])=>`<div class="area"><div class="area-top"><h3>${a.n}</h3><span class="cnt">${POLICY.filter(p=>p.area===k).length}<em>건</em></span></div>
+  <p>${a.d}</p><ul>${a.ex.map(e=>`<li>${esc(e)}</li>`).join("")}</ul><button type="button" data-a="${k}">전체 목록 보기</button></div>`).join("");
+let active=null;
+function renderList(){
+  $("#filters").innerHTML=[["","전체"],...Object.entries(AREAS).map(([k,a])=>[k,a.n])].map(([k,n])=>`<button type="button" data-a="${k}" aria-pressed="${(active||"")===k}">${n}</button>`).join("");
+  const rows=(active?POLICY.filter(p=>p.area===active):POLICY).slice().sort((a,b)=>b.d.localeCompare(a.d));
+  $("#plist-label").textContent=`${active?AREAS[active].n:"전체"} · ${rows.length}건`;
+  $("#plist").innerHTML=rows.map(p=>`<li><span class="d">${p.d.replace(/-/g,".")}</span><span>${p.lv?`<span class="lv">${p.lv}</span>`:""}${esc(p.t)}<br><span class="to">→ ${esc(p.to)} · ${p.k==="반영"?"정책 반영":"기술 지원"}</span></span></li>`).join("");
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-a]"); if(!b) return;
+  active=b.dataset.a||null; renderList();
+  if(b.closest(".area")) $("#plist-sec").scrollIntoView({behavior:"smooth",block:"start"});
+});
+renderList();
+
+/* ---------- cv lists ---------- */
+const PUBS=[
+  ["Lee, G., Lee, H., Moon, H., Cho, J.* (2026) Comparison of design alternatives for real-time urban flood prediction using field-measured flood-depth data. <i>Scientific Reports</i>.","SCIE · 제1저자",""],
+  ["Noh, S.J., Lee, G., Kim, B., Lee, S., Jo, J., Woo, D.K.* (2024) Climate change impact assessment on water resources management using a combined multi-model approach in South Korea. <i>Journal of Hydrology: Regional Studies</i>, 53, 101842.","SCIE · 제2저자","10.1016/j.ejrh.2024.101842"],
+  ["Kim, B., Lee, G., Lee, Y., Kim, S., Noh, S.J.* (2024) Assessment of the impact of spatial variability on streamflow predictions using high-resolution modeling and parameter estimation: Case study of Geumho River catchment, South Korea. <i>Water</i>, 16(4), 591.","SCIE · 제2저자","10.3390/w16040591"],
+  ["Choi, H., Kim, B., Lee, G., Noh, S.J.* (2023) Enhancing tidal wave predictions for the estuary of the Nakdong River using a fixed-lag smoother. <i>Energies</i>, 16(1), 237.","SCIE · 제3저자","10.3390/en16010237"],
+  ["이가림, 우동국, 노성진* (2024) 준분포형 및 집중형 GR4J 수문모형을 활용한 순차자료동화 기반 유량 예측 특성 비교: 남강댐 유역 사례. 한국수자원학회논문집, 57(9), 585–598.","KCI · 제1저자","10.3741/JKWRA.2024.57.9.585"],
+  ["김소현, 김보미, 이가림, 이예원, 노성진* (2024) 분포형 수문모형 WRF-Hydro와 기상수치예보모형 GDAPS를 활용한 고해상도 중기 유량 예측. 한국수자원학회논문집, 57(5), 333–346.","KCI · 제3저자","10.3741/JKWRA.2024.57.5.333"],
+  ["노성진, 이가림, 김보미, 조지현, 우동국* (2023) 강우-유출 및 저수지 운영 연계 모의를 통한 기후변화의 이수안전도 및 홍수위험도 영향 분석: 합천댐 유역 사례. 한국수자원학회논문집, 56(11), 765–774.","KCI · 제2저자","10.3741/JKWRA.2023.56.11.765"],
+  ["우동국, 조지현, 강부식, 이송희, 이가림, 노성진* (2023) 집중형 모형 IHACRES와 GR4J를 이용한 강수 및 기온 변동성에 대한 유출 해석 민감도 평가. 대한토목학회논문집, 43(1), 43–54.","KCI · 제5저자","10.12652/Ksce.2023.43.1.0043"],
+  ["이가림, 이송희, 김보미, 우동국, 노성진* (2022) airGRdatassim을 이용한 앙상블 기반 수문자료동화 기법의 비교 및 불확실성 평가. 한국수자원학회논문집, 55(10), 761–774.","KCI · 제1저자","10.3741/JKWRA.2022.55.10.761"]
+];
+$("#pubs").innerHTML=PUBS.map(([c,r,d])=>`<li>${c}<span class="m">${r}${d?` · <a href="https://doi.org/${d}" target="_blank" rel="noopener">doi:${d}</a>`:'<span class="todo">권·호·DOI</span>'}</span></li>`).join("");
+const simple=rows=>rows.map(([d,t,s])=>`<li><span class="d">${d}</span><span>${t}<span class="s">${s}</span></span></li>`).join("");
+const AW=[
+  ["g","국립재난안전연구원 포상"],
+  ["2026.10","우수 연구과제 최우수","국립재난안전연구원장","2025년도 최우수 연구과제 선정: 침수센서 계측정보 기반 도시침수 예측 기술 개발 (참여연구진)"],
+  ["2025.12","부서 협업 우수과제 최우수상","국립재난안전연구원장","물의 위협에서 문화유산을 지키는 기술 (국립문화유산연구원 협업)"],
+  ["2025.12","서비스 혁신 공유대회 장려상","국립재난안전연구원장","RAINSYS: 실시간 도시침수 모니터링 시스템"],
+  ["g","학술 수상"],
+  ["2024.08","우수논문상","국립금오공과대학교","석사과정 연구실적 (논문 게재·학회 발표)"],
+  ["2024.05","우수논문발표상","한국수자원학회","집중형과 준분포형 GR4J 수문모형을 활용한 순차자료동화 기반 유량 예측의 특성 비교"],
+  ["2023.08","우수논문발표상","AOGS (아시아·오세아니아 지구과학회)","Improvement and Uncertainty Analysis of Streamflow Prediction Using Lumped-hydrologic Modeling and Ensemble-based Data Assimilation"],
+  ["2023.08","우수논문발표상","AOGS (아시아·오세아니아 지구과학회)","Uncertainty Analysis and High-resolution Prediction of Soil Moisture and Streamflow using WRF-Hydro, PEST, and Deep Learning for Digital Twins"],
+  ["2023.05","우수논문발표상","한국수자원학회","강우유출-저수지 연계 모의를 통한 기후변화의 이수안전도 및 홍수위험도 영향분석: 합천 및 섬진강댐 유역 사례"],
+  ["2023.05","우수논문발표상","한국수자원학회","WRF-Hydro를 이용한 금호강 유역의 물 및 열 순환 해석 및 평가"],
+  ["2023.02","우수논문발표상","한국방재학회","airGRdatassim을 이용한 앙상블 기반 수문자료동화 기법의 일단위 수문모의 비교"],
+  ["2023.02","우수논문발표상","한국방재학회","다중 기상외력자료의 분포형 수문해석 영향 분석: WRF-Hydro의 금호강 유역 적용"]
+];
+$("#awards").innerHTML=AW.map(r=>r[0]==="g"?`<tr class="grp"><td colspan="4">${r[1]}</td></tr>`:`<tr><td class="d">${r[0]}</td><td><strong>${r[1]}</strong></td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+$("#talks").innerHTML=simple([
+  ["2026.10","찾아가는 재난안전교육 강의","경상국립대학교 토목공학과"],
+  ["2026.08","Workshop in Leveraging AI for Disaster Risk Reduction","UNDRR · 국제"],
+  ["2026.05","침수심 계측자료 기반 분단위 도시침수 예측 설계 비교","한국수자원학회 · 구두"],
+  ["2024.05","집중형과 준분포형 GR4J를 활용한 순차자료동화 유량 예측 비교","한국수자원학회 · 구두 · 발표상"],
+  ["2023.08","자료동화 유량예측 불확실성 외 1편","AOGS · 포스터 2 · 발표상 2"],
+  ["2023.05","EnKF·PF 수문자료동화 비교 외 2편","한국수자원학회 · 구두 1, 포스터 2 · 발표상 2"],
+  ["2023.02","airGRdatassim 일단위 수문모의 외 1편","한국방재학회 · 포스터 2 · 발표상 2"],
+  ["2022.10","WRF-Hydro 낙동강 물순환 해석 외 1편","대한토목학회 · 포스터 2"]
+]);
+
+/* ---------- per-card tallies ---------- */
+document.querySelectorAll(".rc .outs").forEach(ul=>{
+  const c={};ul.querySelectorAll(".k").forEach(k=>{const t=k.textContent.trim();c[t]=(c[t]||0)+1;});
+  const unit={"논문":"편","수상":"건","발표":"회","보고서":"건","학위":"건"}, cls={"논문":"t-paper","수상":"t-award"};
+  const div=document.createElement("div");div.className="tally";
+  div.innerHTML=Object.entries(c).map(([k,v])=>`<span class="${cls[k]||""}">${k} <b>${v}</b>${unit[k]||""}</span>`).join("");
+  ul.before(div);
+});
+
+/* ---------- tabs ---------- */
+function apply(){
+  const v=(location.hash.slice(1) in VIEWS)?location.hash.slice(1):"research";
+  ["research","policy","cv"].forEach(k=>{$("#p-"+k).hidden=(k!==v);});
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===v));
+  $("#lede").innerHTML=VIEWS[v].lede;
+  $("#stats").innerHTML=VIEWS[v].stats.map(k=>`<div class="stat" data-g="${S[k].g}"><b>${S[k].v}<em>${S[k].u}</em></b><span>${S[k].l}</span></div>`).join("");
+}
+window.addEventListener("hashchange",apply); apply();
+
+const tg=$("#todo-toggle");
+try{tg.checked=localStorage.getItem("show-todo")==="1";}catch(e){}
+document.body.classList.toggle("show-todo",tg.checked);
+tg.addEventListener("change",()=>{document.body.classList.toggle("show-todo",tg.checked);try{localStorage.setItem("show-todo",tg.checked?"1":"0");}catch(e){}});
+</script>
+
+</body>
+</html>
